@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ing. Jahir Rosas | Electrimas</title>
+  <!-- Fuente Montserrat desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-dark: #141414;
+      --card-dark: #1c1c1c;
+      --card-surface: #242424;
+      --red-primary: #ef3327;
+      --red-dark: #c92218;
+      --white: #ffffff;
+      --text-muted: #c8c8c8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #2a1211 0%, #111111 45%, #0c0c0c 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 14px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-dark);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Encabezado diagonal inspirado en la firma electrónica */
+    .hero {
+      position: relative;
+      background: linear-gradient(112deg, #161616 0%, #161616 58%, var(--red-primary) 58.3%, var(--red-primary) 100%);
+      padding: 26px 22px 24px;
+      border-bottom: 4px solid var(--red-primary);
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-bolt {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--red-primary);
+      border-radius: 2px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(239, 51, 39, 0.7);
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .badge-online {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(20, 20, 20, 0.85);
+      color: var(--white);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar-wrap {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--red-primary) 100%);
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: #2b2b2b;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+      color: var(--white);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .identity h1 {
+      font-size: 1.52rem;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .identity h1 .ing {
+      color: var(--red-primary);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .role-pill {
+      display: inline-block;
+      margin-top: 9px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Cuerpo principal */
+    .content {
+      padding: 20px 18px 18px;
+    }
+
+    .quick-info {
+      background: var(--card-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--white);
+    }
+
+    .info-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .info-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(239, 51, 39, 0.14);
+      color: var(--red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .info-text:hover {
+      color: #ff8e86;
+    }
+
+    .copy-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .copy-tag:hover {
+      color: var(--white);
+      border-color: var(--red-primary);
+      background: rgba(239, 51, 39, 0.16);
+    }
+
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin: 0 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 13px 15px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: normal;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .btn-label {
+      flex: 1;
+      text-align: left;
+      line-height: 1.3;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .btn-sub {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 3px;
+      line-height: 1.3;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .btn-arrow {
+      font-size: 1rem;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(239, 51, 39, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(239, 51, 39, 0.44);
+    }
+
+    .btn-whatsapp {
+      background: #1d2a22;
+      color: #e9fff0;
+      border-color: rgba(37, 211, 102, 0.45);
+    }
+
+    .btn-whatsapp svg {
+      color: #25d366;
+    }
+
+    .btn-whatsapp:hover {
+      background: #22352a;
+      border-color: #25d366;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--card-surface);
+      color: var(--white);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary svg {
+      color: var(--red-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #2c2c2c;
+      border-color: rgba(239, 51, 39, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #212121 0%, #1a1a1a 100%);
+      color: var(--white);
+      border-color: rgba(239, 51, 39, 0.35);
+      padding: 12px 14px;
+      align-items: flex-start;
+    }
+
+    .btn-pdf .pdf-badge {
+      margin-top: 2px;
+    }
+
+    .btn-pdf .btn-arrow {
+      margin-top: 2px;
+    }
+
+    .btn-pdf:hover {
+      border-color: var(--red-primary);
+      background: #271b1a;
+      transform: translateY(-1px);
+    }
+
+    .pdf-badge {
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Franja de marcas */
+    .brands-strip {
+      background: linear-gradient(90deg, #1b1b1b 0%, #262626 32%, var(--red-primary) 55%, #d9261b 100%);
+      padding: 14px 16px;
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+
+    .brands-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 8px;
+    }
+
+    .brands-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.68rem;
+      color: #8f8f8f;
+      padding: 11px 16px 14px;
+      background: #141414;
+    }
+
+    /* Notificación Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f1f1f;
+      color: var(--white);
+      border: 1px solid var(--red-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Encabezado diagonal -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-name"><span class="brand-bolt"></span>Electrimas</span>
+          <span class="brand-sub">Equipo y material eléctrico</span>
+        </div>
+        <span class="badge-online">Ficha Digital</span>
+      </div>
+
+      <div class="profile-row">
+        <div class="avatar-wrap">
+          <img
+            class="avatar"
+            src="perfil.jpeg"
+            alt="Ing. Jahir Rosas"
+            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+          />
+          <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">JR</div>
+        </div>
+        <div class="identity">
+          <h1><span class="ing">Ing.</span> Jahir<br />Rosas</h1>
+          <span class="role-pill">Asesor comercial</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <!-- Bloque de datos rápidos -->
+      <div class="quick-info">
+        <div class="info-item">
+          <div class="info-left">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a class="info-text" href="tel:+522221231460">222 123 1460</a>
+          </div>
+          <button type="button" class="copy-tag" onclick="copyText('2221231460', 'Número copiado')">Copiar</button>
+        </div>
+
+        <div class="info-item">
+          <div class="info-left">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <a class="info-text" href="mailto:jrosas@electrimas.com">jrosas@electrimas.com</a>
+          </div>
+          <button type="button" class="copy-tag" onclick="copyText('jrosas@electrimas.com', 'Correo copiado')">Copiar</button>
+        </div>
+
+        <div class="info-item">
+          <div class="info-left">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </span>
+            <a class="info-text" href="https://www.electrimas.com" target="_blank" rel="noopener noreferrer">www.electrimas.com</a>
+          </div>
+          <span style="font-size:0.7rem;color:#9e9e9e;white-space:nowrap;">Tel. 222 221 3600</span>
+        </div>
+      </div>
+
+      <!-- Sección Contacto y enlaces -->
+      <h2 class="section-title">Contacto y enlaces</h2>
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="downloadVCard()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          <span class="btn-label">
+            Guardar contacto
+            <span class="btn-sub">Descarga tarjeta vCard (.vcf) automática</span>
+          </span>
+          <span class="btn-arrow">↓</span>
+        </button>
+
+        <a id="whatsappBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span class="btn-label">
+            Enviar WhatsApp
+            <span class="btn-sub">Atención directa · 222 123 1460</span>
+          </span>
+          <span class="btn-arrow">→</span>
+        </a>
+
+        <a class="btn btn-secondary" href="https://electrimas.myshopify.com/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="btn-label">
+            Tienda en línea
+            <span class="btn-sub">electrimas.myshopify.com</span>
+          </span>
+          <span class="btn-arrow">→</span>
+        </a>
+
+        <a class="btn btn-secondary" href="https://drive.google.com/file/d/1TxILLjNLvsqFSZhC6nNTnpYZh4pkyfpT/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+          <span class="btn-label">
+            Carta de presentación
+            <span class="btn-sub">Conoce nuestras soluciones y marcas</span>
+          </span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Sección Whitepapers Carlo Gavazzi -->
+      <h2 class="section-title">Whitepapers Carlo Gavazzi</h2>
+      <div class="btn-group" style="margin-bottom: 4px;">
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/1CItJlJIcf-FGkTuu6SqRV5vybBtgHa30/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <span class="pdf-badge">PDF</span>
+          <span class="btn-label">
+            Sensores IO-Link: menos paros y menor inventario
+            <span class="btn-sub">Sensores IO-Link.pdf · 3.5 MB</span>
+          </span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/1iscNwM4EZF2SQawwxTdfRdPrpNKJGy0t/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <span class="pdf-badge">PDF</span>
+          <span class="btn-label">
+            SSR NRG: control térmico y diagnóstico en vivo
+            <span class="btn-sub">El costo oculto de un proceso térmico fuera de control.pdf · 1.7 MB</span>
+          </span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <a class="btn btn-pdf" href="https://drive.google.com/file/d/1i_Cw0tJ4thQ4J7Qh2IpdiHmqDd1N-LeZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <span class="pdf-badge">PDF</span>
+          <span class="btn-label">
+            Gestión energética EMS: mide, analiza y actúa
+            <span class="btn-sub">Costos Ocultos en la Industria - Lo que no se mide no se controla.pdf · 1.9 MB</span>
+          </span>
+          <span class="btn-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Franja de marcas -->
+    <footer class="brands-strip">
+      <div class="brands-label">Marcas que distribuimos</div>
+      <div class="brands-list">
+        <span>IDE</span>
+        <span>DELTA</span>
+        <span>SQUARE D</span>
+        <span>SCHNEIDER</span>
+        <span>WEG</span>
+        <span>CARLO GAVAZZI</span>
+        <span>VIAKON</span>
+        <span>KOBREX</span>
+        <span>TRUPER</span>
+        <span>LEDVANCE</span>
+        <span>ARGOS</span>
+      </div>
+    </footer>
+    <div class="footer-note">Electrimas Distribución y Proyectos · Puebla, México</div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copiado al portapapeles</div>
+
+  <script>
+    // Inicializar enlace de WhatsApp con mensaje prellenado
+    (function initWhatsAppLink() {
+      const phone = '522221231460';
+      const message = 'Hola Ing. Jahir Rosas, vi su ficha digital de Electrimas y me gustaría solicitar información.';
+      const btn = document.getElementById('whatsappBtn');
+      if (btn) {
+        btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      }
+    })();
+
+    // Mostrar notificación toast temporal
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    // Copiar texto al portapapeles (compatible con iframes)
+    function copyText(text, msg) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        el.setSelectionRange(0, 99999);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(el);
+        if (copied) {
+          showToast(msg);
+          return;
+        }
+      } catch (err) {
+        // Fallback silencioso
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => showToast('No se pudo copiar'));
+      } else {
+        showToast('No se pudo copiar');
+      }
+    }
+
+    // Generar y descargar archivo vCard (.vcf) automáticamente
+    function downloadVCard() {
+      try {
+        const vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Rosas;Jahir;;Ing.;',
+          'FN:Ing. Jahir Rosas',
+          'ORG:Electrimas Distribución y Proyectos',
+          'TITLE:Asesor comercial',
+          'TEL;TYPE=CELL,VOICE:+522221231460',
+          'TEL;TYPE=WORK,VOICE:+522222213600',
+          'EMAIL;TYPE=WORK,INTERNET:jrosas@electrimas.com',
+          'URL:https://www.electrimas.com',
+          'URL:https://electrimas.myshopify.com/',
+          'ADR;TYPE=WORK:;;Puebla;;;México',
+          'END:VCARD'
+        ].join('\r\n');
+
+        const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Ing_Jahir_Rosas_Electrimas.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Descargando contacto (.vcf)');
+      } catch (err) {
+        showToast('Error al generar el contacto');
+      }
+    }
+  </script>
+</body>
+</html>
